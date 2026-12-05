@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Satisfaction Survey｜工作滿意度問卷</title>
+<title>工作安排與工作感受問卷｜Work Arrangement Survey</title>
 <style>
   :root{--ink:#1c2333;--blue:#1f3a8a;--line:#d9deea;--soft:#f3f5fb;--muted:#5a6380}
   *{box-sizing:border-box}
   body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:18px;line-height:1.7}
   main{max-width:680px;margin:0 auto;padding:24px 18px 48px}
   h1{font-size:24px;color:var(--blue);line-height:1.4;margin:0 0 12px}
+  h2{font-size:19px;color:var(--blue);margin:22px 0 6px}
   .muted{color:var(--muted);font-size:15px}
   .box{background:var(--soft);border-radius:10px;padding:14px 16px;margin:16px 0}
+  .box ul{margin:6px 0 0;padding-left:22px}
   .page{display:none}.page.on{display:block}
+  .progress{height:6px;background:var(--line);border-radius:3px;margin:4px 0 14px;overflow:hidden}
+  .progress div{height:100%;width:0;background:var(--blue);transition:width .2s}
   .item{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
-  .item p{margin:0 0 12px;font-weight:700}
-  .scale{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .item .q{margin:0;font-weight:700}
+  .item .en{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .scale{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
   .scale button{font:inherit;font-size:18px;font-weight:700;padding:12px 0;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
   .scale button.sel{background:var(--blue);border-color:var(--blue);color:#fff}
   .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
@@ -28,32 +33,45 @@
 <main>
 
 <section class="page on" id="p-consent">
-  <h1>Job Satisfaction Survey<br>工作滿意度問卷</h1>
-  <p>這是一份課堂練習用的問卷，共 3 題，約 1 分鐘可完成。</p>
+  <h1>工作安排與工作感受問卷<br><span style="font-size:18px">Work Arrangement &amp; Job Attitudes Survey</span></h1>
+
+  <h2>我們是誰</h2>
+  <p>您好！我們是「HRM674 應用統計與資料分析（Applied Statistics and Data Analysis）」的修課學生。這份問卷是我們期末專題的一部分。</p>
+
+  <h2>為什麼做這份問卷</h2>
+  <p>近年來，越來越多公司提供居家、混合或彈性的工作安排。我們的期末報告參考 Schweitzer et al. (2025) 的研究，想了解：<strong>比起「在家工作幾天」，工作安排是否「符合自己的需求」，會不會更影響一個人的工作滿意度與工作壓力？</strong></p>
+  <p>您的回答能幫助我們練習收集與分析真實資料，也讓我們更了解職場上的工作安排帶給人們的感受。</p>
+
   <div class="box">
-    <strong>請閱讀以下說明</strong>
+    <strong>作答前請先閱讀</strong>
     <ul>
-      <li>問卷為匿名作答，不會詢問姓名、學號、Email 或電話。</li>
-      <li>系統只記錄您的作答、作答時間，以及一個自動產生的匿名編號。</li>
-      <li>資料僅用於課堂練習。您可以隨時關閉網頁停止作答，未送出的答案不會被記錄。</li>
+      <li>適合對象：<strong>目前有工作</strong>（全職或兼職）的人。</li>
+      <li>共 10 題，約 2–3 分鐘可完成。題目沒有對錯，請依照您真實的感受作答。</li>
+      <li>問卷為匿名作答，不會詢問姓名、學號、Email 或電話。系統只記錄您的作答、作答時間，以及一個自動產生的匿名編號。</li>
+      <li>資料只用於本課程的學習與分析。作答完全自願，您可以隨時關閉網頁停止作答，未送出的答案不會被記錄。</li>
     </ul>
   </div>
-  <p class="muted">量表來源：Michigan Organizational Assessment Questionnaire – Job Satisfaction Subscale (Cammann, Fichman, Jenkins, &amp; Klesh, 1983)，引自 Schweitzer et al. (2025), <i>Journal of Management &amp; Organization</i>。</p>
-  <button class="btn" id="agree" type="button">我同意，開始作答 / I agree, start</button>
+  <p class="muted">題目來源：第 1–3 題為 Michigan Organizational Assessment Questionnaire – Job Satisfaction Subscale (Cammann, Fichman, Jenkins, &amp; Klesh, 1983) 原文，引自 Schweitzer et al. (2025), <i>Journal of Management &amp; Organization</i>。第 4–10 題為本組依研究主題自編，尚未經過信效度驗證。</p>
+  <button class="btn" id="agree" type="button">我了解並同意，開始作答 / I agree, start</button>
 </section>
 
 <section class="page" id="p-items">
   <h1>請回答以下題目</h1>
-  <p>請想想您目前的工作，依照您同意的程度點選 1 到 7。<br>
-  <span class="muted">1 = Strongly disagree 非常不同意　7 = Strongly agree 非常同意</span></p>
+  <p>請想想您<strong>目前的工作</strong>，依照您同意的程度點選 1 到 7。<br>
+  <span class="muted">1 = 非常不同意 Strongly disagree　4 = 普通 Neutral　7 = 非常同意 Strongly agree</span></p>
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+  <p class="muted" id="count">已完成 0 / 10 題</p>
   <div id="items"></div>
   <p class="err" id="msg" role="alert"></p>
   <button class="btn" id="submit" type="button" disabled>送出 / Submit</button>
 </section>
 
 <section class="page" id="p-end">
-  <h1>感謝您的作答！<br>Thank you!</h1>
-  <p>您的回答已送出，現在可以關閉這個頁面。</p>
+  <h1>感謝您的作答！<br><span style="font-size:18px">Thank you for your time!</span></h1>
+  <p>您的回答已經順利送出。</p>
+  <p>謝謝您願意花幾分鐘幫助我們完成期末專題。每一份回答對我們都很重要，能讓我們的分析更貼近真實的職場經驗。</p>
+  <p>也祝福您找到最適合自己的工作方式，工作順利、身心愉快！</p>
+  <p class="muted">HRM674 應用統計與資料分析 修課學生 敬上<br>現在可以關閉這個頁面。</p>
 </section>
 
 </main>
@@ -61,14 +79,21 @@
 (function () {
   "use strict";
 
-  // Paste the Apps Script web app URL (ends with /exec) between the quotes.
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRKu-VGYI_eyy-esJakK9s2CkyfG4VtnnygDnoPtTQpm1nqMf9qr3WhjXdUiqo6VKbaA/exec";
 
-  // Item text is kept in its original language. Do not rewrite.
+  // Items 1-3: MOAQ-JSS original English text. Do not rewrite.
+  // Items 4-10: self-developed by the group.
   var ITEMS = [
-    "All in all, I am satisfied with my job.",
-    "In general, I don't like my job.",
-    "In general, I like working here."
+    { q: "All in all, I am satisfied with my job." },
+    { q: "In general, I don't like my job." },
+    { q: "In general, I like working here." },
+    { q: "我目前的工作安排（在辦公室、居家或混合）符合我的需求。", en: "My current work arrangement (office, home or hybrid) fits my needs." },
+    { q: "我目前的工作安排讓我能兼顧工作與個人生活。", en: "My current work arrangement lets me balance work and personal life." },
+    { q: "在目前的工作安排下，我能有效率地完成工作。", en: "Under my current work arrangement, I can get my work done efficiently." },
+    { q: "如果可以選擇，我會想改變目前的工作安排。", en: "If I could choose, I would change my current work arrangement." },
+    { q: "我常因為工作而感到緊張或焦慮。", en: "I often feel tense or anxious because of my work." },
+    { q: "下班後，我很難從工作中放鬆下來。", en: "After work, I find it hard to switch off from my job." },
+    { q: "我覺得目前的工作壓力在我能承受的範圍內。", en: "I feel my current work pressure is within what I can handle." }
   ];
   var SCALE_MAX = 7;
 
@@ -76,6 +101,8 @@
   var box = document.getElementById("items");
   var submit = document.getElementById("submit");
   var msg = document.getElementById("msg");
+  var bar = document.getElementById("bar");
+  var count = document.getElementById("count");
 
   function show(id) {
     var pages = document.querySelectorAll(".page");
@@ -83,12 +110,26 @@
     window.scrollTo(0, 0);
   }
 
-  ITEMS.forEach(function (text, i) {
+  function update() {
+    var done = answers.filter(function (a) { return a > 0; }).length;
+    bar.style.width = (done / ITEMS.length * 100) + "%";
+    count.textContent = "已完成 " + done + " / " + ITEMS.length + " 題";
+    submit.disabled = done !== ITEMS.length;
+  }
+
+  ITEMS.forEach(function (item, i) {
     var div = document.createElement("div");
     div.className = "item";
     var p = document.createElement("p");
-    p.textContent = (i + 1) + ". " + text;
+    p.className = "q";
+    p.textContent = (i + 1) + ". " + item.q;
     div.appendChild(p);
+    if (item.en) {
+      var en = document.createElement("p");
+      en.className = "en";
+      en.textContent = item.en;
+      div.appendChild(en);
+    }
     var row = document.createElement("div");
     row.className = "scale";
     row.setAttribute("role", "radiogroup");
@@ -97,13 +138,13 @@
       b.type = "button";
       b.textContent = String(v);
       b.setAttribute("aria-label", "Item " + (i + 1) + ": " + v);
-      b.onclick = (function (item, value, btn) {
+      b.onclick = (function (idx, value, btn) {
         return function () {
-          answers[item] = value;
+          answers[idx] = value;
           var sibs = btn.parentNode.children;
           for (var k = 0; k < sibs.length; k++) sibs[k].className = "";
           btn.className = "sel";
-          submit.disabled = answers.indexOf(0) !== -1;
+          update();
         };
       })(i, v, b);
       row.appendChild(b);
@@ -130,7 +171,8 @@
     submit.disabled = true;
     submit.textContent = "送出中…";
     msg.textContent = "";
-    var data = { id: anonId(), q1: answers[0], q2: answers[1], q3: answers[2] };
+    var data = { id: anonId() };
+    answers.forEach(function (a, i) { data["q" + (i + 1)] = a; });
     fetch(SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
