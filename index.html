@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Satisfaction Survey｜工作滿意度問卷</title>
+<style>
+  :root{--ink:#1c2333;--blue:#1f3a8a;--line:#d9deea;--soft:#f3f5fb;--muted:#5a6380}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:18px;line-height:1.7}
+  main{max-width:680px;margin:0 auto;padding:24px 18px 48px}
+  h1{font-size:24px;color:var(--blue);line-height:1.4;margin:0 0 12px}
+  .muted{color:var(--muted);font-size:15px}
+  .box{background:var(--soft);border-radius:10px;padding:14px 16px;margin:16px 0}
+  .page{display:none}.page.on{display:block}
+  .item{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+  .item p{margin:0 0 12px;font-weight:700}
+  .scale{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .scale button{font:inherit;font-size:18px;font-weight:700;padding:12px 0;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+  .scale button.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+  .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+  .btn{display:block;width:100%;font:inherit;font-size:18px;font-weight:700;padding:14px;border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer;margin-top:20px}
+  .btn[disabled]{background:#a9b3cf;cursor:not-allowed}
+  .err{color:#b3186d;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+
+<section class="page on" id="p-consent">
+  <h1>Job Satisfaction Survey<br>工作滿意度問卷</h1>
+  <p>這是一份課堂練習用的問卷，共 3 題，約 1 分鐘可完成。</p>
+  <div class="box">
+    <strong>請閱讀以下說明</strong>
+    <ul>
+      <li>問卷為匿名作答，不會詢問姓名、學號、Email 或電話。</li>
+      <li>系統只記錄您的作答、作答時間，以及一個自動產生的匿名編號。</li>
+      <li>資料僅用於課堂練習。您可以隨時關閉網頁停止作答，未送出的答案不會被記錄。</li>
+    </ul>
+  </div>
+  <p class="muted">量表來源：Michigan Organizational Assessment Questionnaire – Job Satisfaction Subscale (Cammann, Fichman, Jenkins, &amp; Klesh, 1983)，引自 Schweitzer et al. (2025), <i>Journal of Management &amp; Organization</i>。</p>
+  <button class="btn" id="agree" type="button">我同意，開始作答 / I agree, start</button>
+</section>
+
+<section class="page" id="p-items">
+  <h1>請回答以下題目</h1>
+  <p>請想想您目前的工作，依照您同意的程度點選 1 到 7。<br>
+  <span class="muted">1 = Strongly disagree 非常不同意　7 = Strongly agree 非常同意</span></p>
+  <div id="items"></div>
+  <p class="err" id="msg" role="alert"></p>
+  <button class="btn" id="submit" type="button" disabled>送出 / Submit</button>
+</section>
+
+<section class="page" id="p-end">
+  <h1>感謝您的作答！<br>Thank you!</h1>
+  <p>您的回答已送出，現在可以關閉這個頁面。</p>
+</section>
+
+</main>
+<script>
+(function () {
+  "use strict";
+
+  // Paste the Apps Script web app URL (ends with /exec) between the quotes.
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRKu-VGYI_eyy-esJakK9s2CkyfG4VtnnygDnoPtTQpm1nqMf9qr3WhjXdUiqo6VKbaA/exec";
+
+  // Item text is kept in its original language. Do not rewrite.
+  var ITEMS = [
+    "All in all, I am satisfied with my job.",
+    "In general, I don't like my job.",
+    "In general, I like working here."
+  ];
+  var SCALE_MAX = 7;
+
+  var answers = new Array(ITEMS.length).fill(0);
+  var box = document.getElementById("items");
+  var submit = document.getElementById("submit");
+  var msg = document.getElementById("msg");
+
+  function show(id) {
+    var pages = document.querySelectorAll(".page");
+    for (var i = 0; i < pages.length; i++) pages[i].className = "page" + (pages[i].id === id ? " on" : "");
+    window.scrollTo(0, 0);
+  }
+
+  ITEMS.forEach(function (text, i) {
+    var div = document.createElement("div");
+    div.className = "item";
+    var p = document.createElement("p");
+    p.textContent = (i + 1) + ". " + text;
+    div.appendChild(p);
+    var row = document.createElement("div");
+    row.className = "scale";
+    row.setAttribute("role", "radiogroup");
+    for (var v = 1; v <= SCALE_MAX; v++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = String(v);
+      b.setAttribute("aria-label", "Item " + (i + 1) + ": " + v);
+      b.onclick = (function (item, value, btn) {
+        return function () {
+          answers[item] = value;
+          var sibs = btn.parentNode.children;
+          for (var k = 0; k < sibs.length; k++) sibs[k].className = "";
+          btn.className = "sel";
+          submit.disabled = answers.indexOf(0) !== -1;
+        };
+      })(i, v, b);
+      row.appendChild(b);
+    }
+    div.appendChild(row);
+    var ends = document.createElement("div");
+    ends.className = "ends";
+    ends.innerHTML = "<span>非常不同意</span><span>非常同意</span>";
+    div.appendChild(ends);
+    box.appendChild(div);
+  });
+
+  function anonId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var a = new Uint8Array(16);
+    crypto.getRandomValues(a);
+    return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  }
+
+  document.getElementById("agree").onclick = function () { show("p-items"); };
+
+  submit.onclick = function () {
+    if (answers.indexOf(0) !== -1) { msg.textContent = "請回答所有題目。"; return; }
+    submit.disabled = true;
+    submit.textContent = "送出中…";
+    msg.textContent = "";
+    var data = { id: anonId(), q1: answers[0], q2: answers[1], q3: answers[2] };
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data)
+    }).then(function () {
+      show("p-end");
+    }).catch(function () {
+      msg.textContent = "送出失敗，請檢查網路後再按一次。";
+      submit.disabled = false;
+      submit.textContent = "送出 / Submit";
+    });
+  };
+})();
+</script>
+</body>
+</html>
